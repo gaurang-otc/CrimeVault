@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRIMEVAULT - Crime Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">CRIMEVAULT</span>
+            <div>
+                <a href="index.html" class="text-light me-3">Dashboard</a>
+                <a href="crimes.html" class="text-light me-3">Crimes</a>
+                <a href="hotspots.html" class="text-light me-3">Hotspots</a>
+                <a href="officers.html" class="text-light me-3">Officers</a>
+                <a href="victims.html" class="text-light me-3">Victims</a>
+                <a href="witnesses.html" class="text-light me-3">Witnesses</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <a href="crimes.html" class="btn btn-secondary mb-3">← Back to Crimes</a>
+        
+        <div id="loading" class="loading">Loading crime details...</div>
+        <div id="crimeDetails" style="display: none;">
+            <!-- Crime Info Card -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4>Crime Information</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Crime ID:</strong> <span id="crimeId"></span></p>
+                            <p><strong>Type:</strong> <span id="crimeType"></span></p>
+                            <p><strong>Location:</strong> <span id="location"></span></p>
+                            <p><strong>Date:</strong> <span id="crimeDate"></span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Reported:</strong> <span id="reportedDate"></span></p>
+                            <p><strong>Status:</strong> <span id="status"></span></p>
+                            <p><strong>Severity Score:</strong> <span id="severityScore"></span></p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <strong>Description:</strong>
+                        <p id="description"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs for Related Data -->
+            <ul class="nav nav-tabs" id="detailTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#persons">Persons</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#victims">Victims</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#witnesses">Witnesses</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#officers">Officers</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="tabContent">
+                <div class="tab-pane fade show active" id="persons">
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Age</th>
+                                        <th>Role</th>
+                                        <th>Risk Level</th>
+                                        <th>Convicted</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="personsTable">
+                                    <tr><td colspan="5" class="text-center">No persons linked</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="victims">
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Age</th>
+                                        <th>Injury Level</th>
+                                        <th>Status</th>
+                                        <th>Harm Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="victimsTable">
+                                    <tr><td colspan="5" class="text-center">No victims linked</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="witnesses">
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Age</th>
+                                        <th>Phone</th>
+                                        <th>Email</th>
+                                        <th>Testimony Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="witnessesTable">
+                                    <tr><td colspan="5" class="text-center">No witnesses linked</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="officers">
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Rank</th>
+                                        <th>Department</th>
+                                        <th>Role</th>
+                                        <th>Assigned Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="officersTable">
+                                    <tr><td colspan="5" class="text-center">No officers assigned</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="crime-details.js"></script>
+</body>
+</html>
+

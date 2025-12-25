@@ -1,0 +1,168 @@
+/* CRIMEVAULT Stylesheet */
+/* Clean, minimal styling for the crime management system */
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #34495e;
+    --accent-color: #3498db;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --danger-color: #e74c3c;
+    --light-bg: #ecf0f1;
+    --border-color: #bdc3c7;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    border-bottom: none;
+}
+
+.table {
+    font-size: 0.9rem;
+}
+
+.table thead {
+    background-color: var(--light-bg);
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    border-color: #2980b9;
+}
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.form-control, .form-select {
+    border: 1px solid var(--border-color);
+    padding: 0.5rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.badge {
+    padding: 0.4em 0.6em;
+    font-weight: 500;
+}
+
+.status-open {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+.status-investigation,
+.status-under-investigation {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.status-closed {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.risk-low {
+    background-color: #27ae60;
+    color: white;
+}
+
+.risk-medium {
+    background-color: #f39c12;
+    color: white;
+}
+
+.risk-high {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.pagination {
+    margin-top: 1rem;
+}
+
+.loading {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+}
+
+.error-message {
+    background-color: #fee;
+    color: #c33;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.success-message {
+    background-color: #efe;
+    color: #3c3;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.tab-content {
+    padding: 1.5rem 0;
+}
+
+.nav-tabs .nav-link {
+    color: var(--secondary-color);
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.hotspot-item {
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background-color: white;
+    border-left: 4px solid var(--accent-color);
+    border-radius: 4px;
+}
+
+.hotspot-item h6 {
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.hotspot-stats {
+    font-size: 0.9rem;
+    color: #666;
+}
+
